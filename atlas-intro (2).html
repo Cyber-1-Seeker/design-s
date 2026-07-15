@@ -1,0 +1,752 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="night">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atlas — карта твоего роста</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root[data-theme="night"]{
+    --bg:#0B0A14;
+    --surface:#15121F;
+    --surface2:#1C1828;
+    --accent:#8B6BFF;
+    --accent2:#FF4D8D;
+    --text:#EDEAF6;
+    --muted:#8A84A6;
+    --line:rgba(237,234,246,0.10);
+    --glow: 0 0 60px rgba(139,107,255,0.35);
+    --glass-bg: rgba(21,18,31,0.55);
+    --glass-border: rgba(237,234,246,0.14);
+    --img-fade: linear-gradient(180deg, rgba(11,10,20,0) 40%, rgba(11,10,20,0.9) 100%);
+  }
+  :root[data-theme="day"]{
+    --bg:#EFEDE5;
+    --surface:#FFFFFF;
+    --surface2:#F7F5EE;
+    --accent:#5B3FD1;
+    --accent2:#B5722F;
+    --text:#1C1A22;
+    --muted:#726C80;
+    --line:rgba(28,26,34,0.10);
+    --glow: 0 0 50px rgba(91,63,209,0.18);
+    --glass-bg: rgba(255,255,255,0.55);
+    --glass-border: rgba(28,26,34,0.10);
+    --img-fade: linear-gradient(180deg, rgba(239,237,229,0) 40%, rgba(239,237,229,0.85) 100%);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Manrope',sans-serif;
+    transition:background .5s ease, color .5s ease;
+    overflow-x:hidden;
+  }
+  .display{font-family:'Unbounded',sans-serif;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+
+  a{color:inherit;text-decoration:none;}
+
+  ::selection{background:var(--accent);color:#fff;}
+
+  /* ---------- top nav ---------- */
+  .nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; align-items:center; justify-content:space-between;
+    padding:26px 5vw;
+    mix-blend-mode:normal;
+  }
+  .nav-mark{display:flex;align-items:center;gap:10px;font-family:'Unbounded';font-weight:600;font-size:15px;letter-spacing:.02em;}
+  .nav-mark .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent);}
+  .nav-links{display:flex;gap:34px;font-size:13px;color:var(--muted);}
+  .nav-links a{transition:color .25s; position:relative; padding-bottom:3px;}
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0; width:100%; height:1px;
+    background:var(--accent); transform:scaleX(0); transform-origin:right;
+    transition:transform .3s ease;
+  }
+  .nav-links a:hover::after{transform:scaleX(1); transform-origin:left;}
+  .nav-links a:hover{color:var(--text);}
+  .nav-right{display:flex;align-items:center;gap:16px;}
+
+  .theme-toggle{
+    width:52px;height:28px;border-radius:20px;
+    background:var(--surface2);
+    border:1px solid var(--line);
+    position:relative;cursor:pointer;
+    display:flex;align-items:center;
+    padding:3px;
+  }
+  .theme-toggle .knob{
+    width:20px;height:20px;border-radius:50%;
+    background:var(--accent);
+    box-shadow:var(--glow);
+    transition:transform .35s cubic-bezier(.65,0,.35,1);
+    display:flex;align-items:center;justify-content:center;
+    font-size:11px;
+  }
+  [data-theme="day"] .theme-toggle .knob{transform:translateX(24px);}
+
+  .cta-pill{
+    padding:10px 20px;border-radius:30px;
+    border:1px solid var(--line);
+    font-size:13px; font-weight:500;
+    background:var(--surface);
+    transition:border-color .25s, background .25s;
+  }
+  .cta-pill:hover{border-color:var(--accent);}
+
+  /* ---------- ambient background ---------- */
+  .ambient{
+    position:fixed; inset:0; z-index:-1; pointer-events:none;
+    background:
+      radial-gradient(circle at 78% 18%, color-mix(in srgb, var(--accent) 22%, transparent) 0%, transparent 45%),
+      radial-gradient(circle at 8% 70%, color-mix(in srgb, var(--accent2) 14%, transparent) 0%, transparent 40%);
+    opacity:.8;
+  }
+
+  /* ---------- hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; justify-content:center;
+    overflow:hidden;
+  }
+  .hero-bg{
+    position:absolute; inset:-2% -2% -2% -2%; z-index:0;
+    transition:transform .2s ease-out;
+  }
+  .hero-bg .hero-img{
+    position:absolute; inset:0;
+    width:100%; height:100%;
+    object-fit:cover; object-position:68% 22%;
+    filter:saturate(1.12) contrast(1.04);
+    transition:opacity .7s ease;
+    animation:kenburns 26s ease-in-out infinite alternate;
+  }
+  @keyframes kenburns{
+    from{transform:scale(1) translate(0,0);}
+    to{transform:scale(1.09) translate(-1.4%,-1.2%);}
+  }
+  @media (prefers-reduced-motion:reduce){ .hero-img{animation:none;} }
+  .img-day{opacity:0;}
+  [data-theme="day"] .img-night{opacity:0;}
+  [data-theme="day"] .img-day{opacity:1;}
+  .hero-scrim{
+    position:absolute; inset:0;
+    background:
+      linear-gradient(100deg, var(--bg) 0%, var(--bg) 24%, color-mix(in srgb, var(--bg) 55%, transparent) 46%, transparent 68%),
+      linear-gradient(180deg, transparent 55%, var(--bg) 100%);
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    padding:0 5vw;
+    padding-top:90px;
+    width:100%;
+  }
+  .hero-text{max-width:620px;}
+
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'JetBrains Mono';font-size:11.5px; letter-spacing:.12em; text-transform:uppercase;
+    color:var(--accent);
+    border:1px solid var(--line);
+    padding:7px 14px; border-radius:20px;
+    margin-bottom:28px;
+    width:fit-content;
+    background:var(--glass-bg);
+    backdrop-filter:blur(10px);
+  }
+  .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent2);}
+
+  h1.wordmark{
+    font-size:clamp(60px,9.5vw,132px);
+    line-height:0.88;
+    font-weight:800;
+    letter-spacing:-.01em;
+    background:linear-gradient(180deg, var(--text) 40%, var(--accent) 160%);
+    -webkit-background-clip:text; background-clip:text; color:transparent;
+  }
+  .tagline{
+    max-width:440px;
+    font-size:18px;
+    line-height:1.55;
+    color:var(--muted);
+    margin-top:26px;
+  }
+  .hero-cta{
+    display:flex; align-items:center; gap:18px;
+    margin-top:38px;
+  }
+  .btn-primary{
+    padding:15px 30px; border-radius:30px;
+    background:var(--accent);
+    color:#fff; font-weight:600; font-size:14.5px;
+    box-shadow:var(--glow);
+    transition:transform .25s;
+  }
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{
+    font-size:14px; color:var(--muted); display:flex; align-items:center; gap:8px;
+  }
+  .btn-ghost:hover{color:var(--text);}
+
+  /* floating chips over hero image */
+  .glass-chip{
+    position:absolute;
+    background:var(--glass-bg);
+    backdrop-filter:blur(18px);
+    -webkit-backdrop-filter:blur(18px);
+    border:1px solid var(--glass-border);
+    border-radius:16px;
+    padding:12px 16px;
+    z-index:3;
+  }
+  .chip-top{
+    top:110px; right:6vw;
+    display:flex; align-items:center; gap:10px;
+    border-radius:30px;
+    padding:8px 16px 8px 8px;
+  }
+  .chip-top .avatar{
+    width:26px; height:26px; border-radius:50%;
+    background:linear-gradient(140deg, var(--accent), var(--accent2));
+  }
+  .chip-top span{font-size:12.5px; font-weight:600;}
+  .chip-top .lvl{font-family:'JetBrains Mono'; font-size:10.5px; color:var(--muted); font-weight:400;}
+
+  .chip-float{
+    bottom:190px; right:6vw;
+    max-width:200px;
+    display:none;
+  }
+  @media(min-width:900px){ .chip-float{display:block;} }
+  .chip-float .ct{font-family:'JetBrains Mono'; font-size:10px; color:var(--accent); text-transform:uppercase; letter-spacing:.06em;}
+  .chip-float .cd{font-size:12.5px; margin-top:4px; line-height:1.4; color:var(--muted);}
+
+  .chip-bottom{
+    bottom:100px; right:6vw; left:auto;
+    display:flex; gap:22px; align-items:center;
+  }
+  .chip-bottom .xp{font-family:'Unbounded'; font-size:22px; font-weight:600;}
+  .chip-bottom .xp-label{font-family:'JetBrains Mono'; font-size:10px; color:var(--muted); display:block; margin-top:2px;}
+  .chip-bottom .streak{
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--accent2);
+    display:flex; align-items:center; gap:6px;
+  }
+
+  /* ---------- stats bar ---------- */
+  .stats-bar{
+    position:relative; z-index:2;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);
+    border-radius:20px;
+    background:var(--glass-bg);
+    backdrop-filter:blur(14px);
+    margin:0 5vw 70px;
+    overflow:hidden;
+  }
+  .stat{
+    padding:30px 28px;
+    border-right:1px solid var(--line);
+  }
+  .stat:last-child{border-right:none;}
+  .stat .num{font-family:'Unbounded'; font-size:clamp(24px,3vw,34px); font-weight:600; color:var(--text);}
+  .stat .lbl{font-size:12.5px; color:var(--muted); margin-top:6px;}
+  @media(max-width:800px){
+    .stats-bar{grid-template-columns:repeat(2,1fr); margin:0 5vw 50px;}
+    .stat:nth-child(2){border-right:none;}
+    .chip-float{display:none;}
+    .chip-bottom{left:6vw; right:6vw; justify-content:space-between;}
+  }
+
+  .scroll-hint{
+    position:relative; z-index:2;
+    padding:0 5vw 40px;
+    font-family:'JetBrains Mono'; font-size:11px; color:var(--muted);
+    display:flex; align-items:center; gap:10px;
+  }
+  .scroll-hint .line{width:26px;height:1px;background:var(--muted);}
+
+  /* ---------- scroll reveal ---------- */
+  .reveal{
+    opacity:0; transform:translateY(28px);
+    transition:opacity .8s cubic-bezier(.16,1,.3,1), transform .8s cubic-bezier(.16,1,.3,1);
+  }
+  .reveal.in-view{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1; transform:none; transition:none;} }
+
+  /* ---------- decorative constellation ---------- */
+  .constellation-decor{
+    position:absolute; pointer-events:none; z-index:0; opacity:.55;
+  }
+  .constellation-decor .c-line{stroke:var(--accent); stroke-width:1; opacity:.28; fill:none;}
+  .constellation-decor .c-node{fill:var(--accent2); animation:twinkle 3.6s ease-in-out infinite;}
+  .constellation-decor .c-node.alt{fill:var(--accent);}
+  .constellation-decor.float-a{animation:floaty 16s ease-in-out infinite;}
+  .constellation-decor.float-b{animation:floaty 21s ease-in-out infinite reverse;}
+  @keyframes floaty{0%,100%{transform:translate(0,0);}50%{transform:translate(-16px,12px);}}
+  @keyframes twinkle{0%,100%{opacity:.35; transform:scale(1);}50%{opacity:1; transform:scale(1.5);}}
+  @media (prefers-reduced-motion:reduce){
+    .constellation-decor.float-a, .constellation-decor.float-b{animation:none;}
+    .constellation-decor .c-node{animation:none;}
+  }
+
+  /* ---------- three-column intro ---------- */
+  .section{
+    padding:120px 5vw;
+    border-top:1px solid var(--line);
+    position:relative;
+    overflow:hidden;
+  }
+  .intro-grid{
+    display:grid;
+    grid-template-columns:0.9fr 1.3fr 0.8fr;
+    gap:50px;
+    position:relative; z-index:1;
+  }
+  .intro-grid h2{
+    font-family:'Unbounded'; font-weight:600; font-size:30px; line-height:1.2;
+  }
+  .intro-grid p{
+    color:var(--muted); font-size:15.5px; line-height:1.7;
+  }
+  .intro-grid .col span.big{font-family:'Unbounded';color:var(--text);font-size:19px;font-weight:400;}
+  .intro-grid .col:nth-child(2){transition-delay:.1s;}
+  .intro-grid .col:nth-child(3){transition-delay:.2s;}
+
+  /* ---------- module grid ---------- */
+  .modules-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:56px; flex-wrap:wrap; gap:20px;
+    position:relative; z-index:1;
+  }
+  .modules-head h2{
+    font-family:'Unbounded'; font-size:clamp(30px,4vw,44px); font-weight:600; max-width:520px;
+  }
+  .modules-head p{color:var(--muted); font-size:14.5px; max-width:280px;}
+
+  .modules{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+    position:relative; z-index:1;
+  }
+  .module{
+    position:relative;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:34px 30px;
+    min-height:230px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    overflow:hidden;
+    transition:transform .45s cubic-bezier(.16,1,.3,1), border-color .4s ease, box-shadow .4s ease;
+  }
+  .module::before{
+    content:"";
+    position:absolute; top:-90px; right:-90px;
+    width:220px; height:220px; border-radius:50%;
+    background:radial-gradient(circle, var(--mod) 0%, transparent 70%);
+    opacity:.22; filter:blur(6px);
+    transition:opacity .4s ease, transform .5s ease;
+  }
+  .module:hover{
+    transform:translateY(-7px);
+    border-color:color-mix(in srgb, var(--mod) 55%, var(--line));
+    box-shadow:0 24px 60px -28px var(--mod);
+  }
+  .module:hover::before{opacity:.5; transform:scale(1.15);}
+  .modules .module:nth-child(1){transition-delay:.02s;}
+  .modules .module:nth-child(2){transition-delay:.08s;}
+  .modules .module:nth-child(3){transition-delay:.14s;}
+  .modules .module:nth-child(4){transition-delay:.2s;}
+  .modules .module:nth-child(5){transition-delay:.26s;}
+  .modules .module:nth-child(6){transition-delay:.32s;}
+
+  .mod-num-ghost{
+    position:absolute; bottom:-18px; right:6px;
+    font-family:'Unbounded'; font-size:96px; font-weight:800;
+    color:var(--text); opacity:.045; line-height:1;
+    pointer-events:none;
+  }
+  .mod-icon-badge{
+    position:relative; z-index:1;
+    width:52px; height:52px; border-radius:14px;
+    background:var(--glass-bg);
+    border:1px solid var(--glass-border);
+    display:flex; align-items:center; justify-content:center;
+    backdrop-filter:blur(8px);
+    transition:transform .4s cubic-bezier(.16,1,.3,1), border-color .4s ease;
+  }
+  .mod-icon-badge svg{width:26px; height:26px;}
+  .module:hover .mod-icon-badge{
+    transform:scale(1.1) rotate(-6deg);
+    border-color:var(--mod);
+  }
+  .module h3{
+    position:relative; z-index:1;
+    font-family:'Unbounded'; font-size:18px; font-weight:600; margin-top:22px;
+  }
+  .module p{
+    position:relative; z-index:1;
+    color:var(--muted); font-size:13.5px; line-height:1.6; margin-top:10px;
+  }
+  .module .m-tag{
+    position:relative; z-index:1;
+    font-family:'JetBrains Mono'; font-size:10.5px; color:var(--mod); letter-spacing:.05em;
+  }
+
+  /* ---------- manifesto ---------- */
+  .manifesto{
+    padding:140px 5vw;
+    text-align:left;
+    position:relative;
+    overflow:hidden;
+  }
+  .manifesto p{
+    position:relative; z-index:1;
+    font-family:'Unbounded'; font-weight:400;
+    font-size:clamp(28px,4.6vw,56px);
+    line-height:1.25;
+    max-width:1000px;
+  }
+  .manifesto p .fade{color:var(--muted);}
+  .manifesto p .accent-word{
+    color:var(--accent);
+    position:relative;
+    display:inline-block;
+  }
+  .manifesto p .accent-word::after{
+    content:"";
+    position:absolute; left:0; bottom:2px;
+    width:100%; height:3px; border-radius:3px;
+    background:linear-gradient(90deg, var(--accent), var(--accent2));
+    transform:scaleX(0); transform-origin:left;
+    transition:transform 1s cubic-bezier(.16,1,.3,1) .3s;
+  }
+  .manifesto.in-view p .accent-word::after{transform:scaleX(1);}
+
+  /* ---------- footer cta ---------- */
+  .footer{
+    padding:100px 5vw 60px;
+    border-top:1px solid var(--line);
+    display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:40px;
+    position:relative; overflow:hidden;
+  }
+  .footer-left{position:relative; z-index:1;}
+  .footer > .btn-primary{position:relative; z-index:1;}
+  .footer-left h2{
+    font-family:'Unbounded'; font-size:clamp(34px,5vw,64px); font-weight:600; max-width:640px;
+  }
+  .footer-bottom{
+    display:flex; justify-content:space-between; align-items:center;
+    padding-top:60px; margin-top:60px; border-top:1px solid var(--line);
+    font-size:12.5px; color:var(--muted);
+    font-family:'JetBrains Mono';
+  }
+  .footer-links{display:flex;gap:26px;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .orbit-wrap{max-width:340px;margin-top:40px;}
+    .intro-grid{grid-template-columns:1fr;}
+    .modules{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+
+  @media (prefers-reduced-motion:reduce){
+    .spin-slow,.spin-slow-rev,.spin-mid,.pulse{animation:none;}
+  }
+
+  a:focus-visible, .theme-toggle:focus-visible, .cta-pill:focus-visible{
+    outline:2px solid var(--accent); outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient"></div>
+
+<nav class="nav">
+  <div class="nav-mark"><span class="dot"></span>ATLAS</div>
+  <div class="nav-links">
+    <a href="#modules">Модули</a>
+    <a href="#about">О системе</a>
+    <a href="#join">Начать</a>
+  </div>
+  <div class="nav-right">
+    <div class="theme-toggle" id="themeToggle" role="button" aria-label="Переключить тему" tabindex="0">
+      <div class="knob" id="themeKnob">☾</div>
+    </div>
+    <a href="#join" class="cta-pill">Войти</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg">
+    <img class="hero-img img-night" src="images/hero-night.jpg" alt="Atlas — фигура-хранитель карты, ночная тема">
+    <img class="hero-img img-day" src="images/hero-day.jpg" alt="Atlas — фигура-хранитель карты, дневная тема">
+    <div class="hero-scrim"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="eyebrow">система роста · v1</div>
+      <h1 class="wordmark">ATLAS</h1>
+      <p class="tagline">Карта твоего пути — от рутины до мастерства. Один экран, где живут твои навыки, задачи, дни и прогресс.</p>
+      <div class="hero-cta">
+        <a href="#join" class="btn-primary">Открыть Atlas →</a>
+        <a href="#modules" class="btn-ghost">Смотреть модули ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="glass-chip chip-top">
+    <div class="avatar"></div>
+    <span>Хранитель карты<span class="lvl"> · Ур. 3</span></span>
+  </div>
+
+  <div class="glass-chip chip-float">
+    <div class="ct">Круг жизни</div>
+    <div class="cd">6 направлений отслеживаются одновременно</div>
+  </div>
+
+  <div class="glass-chip chip-bottom">
+    <div>
+      <div class="xp">400</div>
+      <span class="xp-label">XP всего</span>
+    </div>
+    <div class="streak">🔥 серия 1 день</div>
+  </div>
+</section>
+
+<div class="stats-bar reveal">
+  <div class="stat"><div class="num" data-target="6">0</div><div class="lbl">модулей в системе</div></div>
+  <div class="stat"><div class="num" data-target="12">0</div><div class="lbl">недель в цикле планирования</div></div>
+  <div class="stat"><div class="num">∞</div><div class="lbl">узлов в дереве навыков</div></div>
+  <div class="stat"><div class="num" data-target="1">0</div><div class="lbl">карта на всё</div></div>
+</div>
+
+<div class="scroll-hint"><span class="line"></span> прокрути, чтобы исследовать</div>
+
+<section class="section" id="about">
+  <svg class="constellation-decor float-a" style="top:-20px; right:5vw; width:260px; height:220px;" viewBox="0 0 260 220">
+    <path class="c-line" d="M20 190 L110 90 L180 120 L230 40"/>
+    <path class="c-line" d="M110 90 L140 20"/>
+    <circle class="c-node" cx="20" cy="190" r="4"/>
+    <circle class="c-node alt" cx="110" cy="90" r="5"/>
+    <circle class="c-node" cx="180" cy="120" r="3"/>
+    <circle class="c-node alt" cx="230" cy="40" r="4"/>
+    <circle class="c-node" cx="140" cy="20" r="3"/>
+  </svg>
+  <div class="intro-grid">
+    <div class="col reveal">
+      <h2>Кто ты<br>здесь?</h2>
+    </div>
+    <div class="col reveal">
+      <p><span class="big">Atlas</span> — не список дел, а карта твоего внутреннего мира. Мы разбили жизнь на направления, задачи — на дерево навыков, а дни — на технические и творческие. Каждое действие двигает точку на карте вперёд.</p>
+    </div>
+    <div class="col reveal">
+      <p>Стань частью системы, где прогресс виден, а не просто ощущается. Уровни, XP, трекеры и честная оценка направлений жизни — без лишнего шума.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="modules">
+  <div class="modules-head reveal">
+    <h2>Шесть пространств. Одна карта.</h2>
+    <p>Каждый модуль Atlas — отдельная территория с своей логикой, но общим прогрессом.</p>
+  </div>
+
+  <div class="modules">
+
+    <div class="module m1 reveal" style="--mod:#8B6BFF;">
+      <span class="mod-num-ghost">01</span>
+      <span class="m-tag">SKILLQUEST</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="8" r="4" fill="none" stroke="var(--mod)" stroke-width="1.5"/><circle cx="8" cy="30" r="4" fill="none" stroke="var(--mod)" stroke-width="1.5"/><circle cx="32" cy="30" r="4" fill="var(--mod)"/><path d="M20 12 L20 20 L8 26 M20 20 L32 26" stroke="var(--muted)" stroke-width="1.2"/></svg>
+      </div>
+      <div>
+        <h3>SkillQuest</h3>
+        <p>Дерево навыков: выбирай ветку, проходи чекпоинты, открывай новые узлы мастерства.</p>
+      </div>
+    </div>
+
+    <div class="module m2 reveal" style="--mod:#FF4D8D;">
+      <span class="mod-num-ghost">02</span>
+      <span class="m-tag">PRODUCTIVITY</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="16" fill="none" stroke="var(--mod)" stroke-width="1.5"/><path d="M20 20 L20 8 M20 20 L28 26" stroke="var(--mod)" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <h3>Productivity</h3>
+        <p>План на 12 недель, круг жизни по направлениям, трекеры прогресса и таймер помодоро.</p>
+      </div>
+    </div>
+
+    <div class="module m3 reveal" style="--mod:#5EEAD4;">
+      <span class="mod-num-ghost">03</span>
+      <span class="m-tag">DUAL-DAY</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="var(--mod)" stroke-width="1.5"/><path d="M20 6 A14 14 0 0 1 20 34 Z" fill="var(--mod)" opacity="0.5"/></svg>
+      </div>
+      <div>
+        <h3>Dual-Day</h3>
+        <p>Раздели дни на технические и творческие — учись и создавай, не смешивая ритмы.</p>
+      </div>
+    </div>
+
+    <div class="module m4 reveal" style="--mod:#FFB238;">
+      <span class="mod-num-ghost">04</span>
+      <span class="m-tag">DASHBOARD</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><rect x="6" y="6" width="12" height="12" fill="none" stroke="var(--mod)" stroke-width="1.5"/><rect x="22" y="6" width="12" height="20" fill="var(--mod)" opacity="0.5"/><rect x="6" y="22" width="12" height="12" fill="none" stroke="var(--mod)" stroke-width="1.5"/></svg>
+      </div>
+      <div>
+        <h3>Dashboard</h3>
+        <p>Свободная доска: собирай живые виджеты из любых модулей на одном холсте.</p>
+      </div>
+    </div>
+
+    <div class="module m5 reveal" style="--mod:#5B8CFF;">
+      <span class="mod-num-ghost">05</span>
+      <span class="m-tag">LANGUAGES</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14" fill="none" stroke="var(--mod)" stroke-width="1.5"/><path d="M6 20 H34 M20 6 A20 14 0 0 1 20 34 A20 14 0 0 1 20 6" stroke="var(--mod)" stroke-width="1"/></svg>
+      </div>
+      <div>
+        <h3>Languages</h3>
+        <p>Отдельное пространство для изучения языков — своя карта, свой темп.</p>
+      </div>
+    </div>
+
+    <div class="module m6 reveal" style="--mod:#C77DFF;">
+      <span class="mod-num-ghost">06</span>
+      <span class="m-tag">KNOWLEDGE VAULT</span>
+      <div class="mod-icon-badge">
+        <svg viewBox="0 0 40 40"><rect x="9" y="6" width="22" height="28" rx="2" fill="none" stroke="var(--mod)" stroke-width="1.5"/><path d="M14 14 H26 M14 20 H26 M14 26 H21" stroke="var(--mod)" stroke-width="1.2"/></svg>
+      </div>
+      <div>
+        <h3>Knowledge Vault</h3>
+        <p>Хранилище заметок и знаний — всё, что стоит запомнить, в одном месте.</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="manifesto reveal">
+  <svg class="constellation-decor float-b" style="bottom:10px; left:2vw; width:300px; height:200px;" viewBox="0 0 300 200">
+    <path class="c-line" d="M10 40 L90 100 L60 180 M90 100 L200 60 L280 130"/>
+    <circle class="c-node" cx="10" cy="40" r="3"/>
+    <circle class="c-node alt" cx="90" cy="100" r="5"/>
+    <circle class="c-node" cx="60" cy="180" r="3"/>
+    <circle class="c-node alt" cx="200" cy="60" r="4"/>
+    <circle class="c-node" cx="280" cy="130" r="3"/>
+  </svg>
+  <p><span class="fade">Мы верим, что рост —</span> это <span class="accent-word">карта</span>, а не гонка.<br><span class="fade">Каждое направление жизни заслуживает своей отметки на пути.</span></p>
+</section>
+
+<section class="footer" id="join">
+  <svg class="constellation-decor float-a" style="top:10px; right:4vw; width:220px; height:180px;" viewBox="0 0 220 180">
+    <path class="c-line" d="M20 20 L100 70 L180 30 M100 70 L130 160"/>
+    <circle class="c-node alt" cx="20" cy="20" r="4"/>
+    <circle class="c-node" cx="100" cy="70" r="5"/>
+    <circle class="c-node alt" cx="180" cy="30" r="3"/>
+    <circle class="c-node" cx="130" cy="160" r="4"/>
+  </svg>
+  <div class="footer-left">
+    <h2>Готов открыть<br>свою карту?</h2>
+  </div>
+  <a href="#" class="btn-primary">Начать путь →</a>
+</section>
+
+<div style="padding:0 5vw;">
+  <div class="footer-bottom">
+    <div>© 2026 ATLAS · система личного роста</div>
+    <div class="footer-links">
+      <a href="#about">О системе</a>
+      <a href="#modules">Модули</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const toggle = document.getElementById('themeToggle');
+  const knob = document.getElementById('themeKnob');
+  const root = document.documentElement;
+
+  function setTheme(theme){
+    root.setAttribute('data-theme', theme);
+    knob.textContent = theme === 'night' ? '☾' : '☀';
+  }
+
+  toggle.addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    setTheme(current === 'night' ? 'day' : 'night');
+  });
+  toggle.addEventListener('keydown', (e) => {
+    if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); toggle.click(); }
+  });
+
+  // ---- reveal on scroll ----
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealEls = document.querySelectorAll('.reveal');
+  if(prefersReduced){
+    revealEls.forEach(el => el.classList.add('in-view'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          entry.target.classList.add('in-view');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.18 });
+    revealEls.forEach(el => io.observe(el));
+  }
+
+  // ---- animated counters ----
+  const counters = document.querySelectorAll('.num[data-target]');
+  const counterIO = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(!entry.isIntersecting) return;
+      const el = entry.target;
+      const target = parseInt(el.dataset.target, 10);
+      const duration = 900;
+      const start = performance.now();
+      function tick(now){
+        const p = Math.min(1, (now - start) / duration);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if(p < 1) requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+      counterIO.unobserve(el);
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => counterIO.observe(el));
+
+  // ---- hero parallax ----
+  const heroBg = document.querySelector('.hero-bg');
+  const heroSection = document.querySelector('.hero');
+  if(heroBg && heroSection && !prefersReduced){
+    heroSection.addEventListener('mousemove', (e) => {
+      const rect = heroSection.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      heroBg.style.transform = `translate(${x * -14}px, ${y * -10}px)`;
+    });
+    heroSection.addEventListener('mouseleave', () => {
+      heroBg.style.transform = 'translate(0,0)';
+    });
+  }
+</script>
+
+</body>
+</html>
