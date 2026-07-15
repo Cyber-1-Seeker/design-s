@@ -1,12 +1,10 @@
-# Atlas — intro page (active)
+# Atlas — intro page
 
-Активная версия intro-страницы Atlas (Next.js + React).
-
-Снимок предыдущего уровня: `../atlas-web-v1-snapshot`
+Страница вступления Atlas (Next.js + React).
 
 ## Запуск
 
-Всё устанавливается **только в эту папку**.
+Всё устанавливается **только в эту папку** (`node_modules`, кэш npm — локально).
 
 ```powershell
 cd "C:\Users\WayChina06\Desktop\Новая папка\atlas-web"
@@ -20,29 +18,12 @@ npm.cmd run dev
 
 - Next.js 15 (App Router) + React 19 + TypeScript
 - CSS Modules + design tokens (day/night)
-- Framer Motion
-- Syne / Manrope / JetBrains Mono
+- Framer Motion (вход и scroll-reveal, уважает reduced motion)
+- Шрифты: Syne / Manrope / JetBrains Mono
+- Картинки: `public/images/`
 
-## Страницы
+## Структура
 
-| URL | Что |
-|-----|-----|
-| `/` | Intro (лендинг) |
-| `/app` | **Карта Atlas** — единый хаб модулей без вкладок |
-
-## Карта `/app`
-
-Два режима (переключатель в шапке):
-
-| Режим | Что |
-|-------|-----|
-| **Карта** | Зоны + точки, обзор всей системы |
-| **Дорожка** | Кольцевой маршрут; персонаж идёт к месту, панель показывает контент |
-
-- 4 территории: SkillQuest, Productivity, Dual-Day, Dashboard
-- Languages / Knowledge — на горизонте («скоро»)
-- Day / Night как на intro
-
-## UX intro
-
-- Scroll progress, section rail, product explorer, mobile dock
+- `src/app` — layout и intro page
+- `src/components` — Nav, Hero, About, Modules, Manifesto, Footer
+- `public/images` — hero / about / modules assets

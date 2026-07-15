@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   min-height: 100svh;
-  padding: 118px 0 56px;
+  padding: 118px 0 48px;
   overflow: hidden;
   isolation: isolate;
   background: var(--hero-stage);
@@ -20,18 +20,13 @@
   right: -4%;
   width: min(68vw, 860px);
   height: 106%;
-  /* Night: slightly brighter ambient figure — calmer, not murky */
-  opacity: 0.58;
+  opacity: 0.48;
   mask-image: linear-gradient(90deg, transparent, #000 38%);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%);
 }
 
 [data-theme="day"] .bleed {
-  opacity: 0.34;
-}
-
-[data-theme="night"] .bleedImg {
-  filter: contrast(1.04) saturate(1.08) brightness(1.08);
+  opacity: 0.32;
 }
 
 .bleedImg,
@@ -42,7 +37,7 @@
 
 .bleedImg {
   object-position: 58% 16%;
-  filter: contrast(1.06) saturate(1.06);
+  filter: contrast(1.05) saturate(1.06);
 }
 
 [data-theme="day"] .bleedImg {
@@ -76,16 +71,11 @@
   border-radius: 50%;
   background: radial-gradient(
     circle,
-    color-mix(in srgb, var(--accent) 55%, transparent),
-    color-mix(in srgb, var(--accent-hot) 18%, transparent) 45%,
-    transparent 72%
+    color-mix(in srgb, var(--accent) 45%, transparent),
+    transparent 70%
   );
-  filter: blur(40px);
-  opacity: 0.55;
-}
-
-[data-theme="night"] .orb {
-  opacity: 0.62;
+  filter: blur(36px);
+  opacity: 0.45;
 }
 
 [data-theme="day"] .orb {
@@ -95,7 +85,7 @@
     color-mix(in srgb, var(--accent) 18%, transparent) 45%,
     transparent 72%
   );
-  opacity: 0.28;
+  opacity: 0.3;
   mix-blend-mode: multiply;
 }
 
@@ -111,10 +101,10 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.05fr 0.95fr;
+  grid-template-columns: 1fr 1fr;
   gap: clamp(28px, 5vw, 64px);
   align-items: center;
-  min-height: calc(100svh - 180px);
+  min-height: calc(100svh - 260px);
 }
 
 .copy {
@@ -122,31 +112,26 @@
 }
 
 .wordmark {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
   color: var(--accent);
   margin-bottom: 14px;
 }
 
 .title {
-  font-size: clamp(38px, 5.6vw, 60px);
+  font-size: clamp(36px, 5.4vw, 58px);
   font-weight: 750;
-  line-height: 1.04;
-  letter-spacing: -0.038em;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
   color: var(--text);
-}
-
-.titleSoft {
-  color: var(--text-soft);
-  font-weight: 650;
 }
 
 .tagline {
   margin-top: 20px;
-  max-width: 40ch;
-  font-size: clamp(15.5px, 1.35vw, 17.5px);
+  max-width: 42ch;
+  font-size: clamp(15.5px, 1.4vw, 17.5px);
   line-height: 1.65;
   color: var(--muted);
 }
@@ -159,44 +144,12 @@
   margin-top: 30px;
 }
 
-.ctaMain {
-  min-height: 48px;
-  padding-inline: 28px;
-}
-
-.ctaAlt {
-  min-height: 48px;
-}
-
-.trust {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 16px;
-  margin-top: 28px;
-}
-
-.trustItem {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  color: var(--muted);
-}
-
-.trustItem i {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent);
-  box-shadow: 0 0 8px var(--accent);
-}
-
 .mode {
-  margin-top: 16px;
+  margin-top: 22px;
   font-size: 11px;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.06em;
   color: var(--muted);
-  opacity: 0.85;
+  opacity: 0.9;
 }
 
 .portrait {
@@ -215,28 +168,11 @@
   box-shadow: var(--glow), var(--shadow);
 }
 
-[data-theme="night"] .plate {
-  border-color: rgba(220, 210, 255, 0.18);
-  box-shadow:
-    0 0 0 1px rgba(196, 168, 255, 0.08),
-    0 0 60px rgba(196, 168, 255, 0.18),
-    0 28px 64px rgba(20, 12, 40, 0.35);
-}
-
-[data-theme="night"] .plateImg {
-  filter: contrast(1.05) saturate(1.1) brightness(1.06);
-}
-
-[data-theme="night"] .chip {
-  background: rgba(36, 32, 60, 0.82);
-  border-color: rgba(220, 210, 255, 0.16);
-}
-
 [data-theme="day"] .plate {
-  border-color: rgba(240, 236, 248, 0.95);
+  border-color: rgba(255, 255, 255, 0.95);
   box-shadow:
-    0 28px 64px rgba(50, 40, 90, 0.1),
-    0 0 48px rgba(220, 190, 150, 0.12);
+    0 36px 80px rgba(40, 30, 80, 0.12),
+    0 0 60px rgba(232, 184, 106, 0.15);
 }
 
 .plateImg {
@@ -246,13 +182,7 @@
 
 [data-theme="day"] .plateImg {
   object-position: 50% 22%;
-  filter: contrast(1.04) saturate(1.02) brightness(0.98);
-}
-
-[data-theme="day"] .chip {
-  background: rgba(244, 242, 248, 0.92);
-  border-color: rgba(34, 30, 48, 0.08);
-  box-shadow: 0 10px 28px rgba(50, 40, 90, 0.06);
+  filter: contrast(1.1) saturate(1.06) brightness(1.03);
 }
 
 .scrim {
@@ -301,59 +231,48 @@
   white-space: nowrap;
 }
 
-.scrollCue {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  margin-top: 18px;
-  font-size: 11px;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-  transition: color 0.2s ease;
-}
-
-.scrollCue:hover {
-  color: var(--text);
-}
-
-.scrollMouse {
-  width: 16px;
-  height: 24px;
-  border-radius: 10px;
-  border: 1.5px solid color-mix(in srgb, var(--muted) 70%, transparent);
+.promise {
   position: relative;
+  z-index: 2;
+  margin-top: clamp(32px, 5vh, 52px);
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--chip);
+  backdrop-filter: blur(14px);
 }
 
-.scrollMouse::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: 5px;
-  width: 2px;
-  height: 5px;
-  border-radius: 2px;
-  background: var(--accent);
-  transform: translateX(-50%);
-  animation: wheel 1.6s ease-in-out infinite;
+.promise > div {
+  padding: 22px 20px;
+  border-right: 1px solid var(--line);
 }
 
-@keyframes wheel {
-  0%,
-  100% {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
-  }
-  55% {
-    opacity: 0.2;
-    transform: translateX(-50%) translateY(6px);
-  }
+.promise > div:last-child {
+  border-right: none;
+}
+
+.promise strong {
+  display: block;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 750;
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.promise span {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
 }
 
 @media (max-width: 900px) {
   .grid {
     grid-template-columns: 1fr;
     min-height: auto;
-    gap: 32px;
+    gap: 36px;
   }
 
   .bleed {
@@ -368,7 +287,16 @@
     max-width: 400px;
   }
 
-  .hero {
-    padding-bottom: 88px;
+  .promise {
+    grid-template-columns: 1fr;
+  }
+
+  .promise > div {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .promise > div:last-child {
+    border-bottom: none;
   }
 }

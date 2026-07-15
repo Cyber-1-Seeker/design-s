@@ -10,13 +10,13 @@
 .layout {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
-  gap: 16px;
+  gap: 20px;
   align-items: stretch;
 }
 
 .map {
   position: relative;
-  min-height: 440px;
+  min-height: 420px;
   border-radius: 24px;
   border: 1px solid var(--line);
   background:
@@ -29,54 +29,6 @@
   overflow: hidden;
 }
 
-[data-theme="night"] .map {
-  border-color: rgba(220, 210, 255, 0.12);
-  background:
-    radial-gradient(
-      80% 70% at 50% 40%,
-      rgba(160, 130, 255, 0.18),
-      transparent 62%
-    ),
-    radial-gradient(
-      50% 40% at 80% 80%,
-      rgba(240, 160, 200, 0.08),
-      transparent 55%
-    ),
-    #242040;
-}
-
-[data-theme="night"] .panel {
-  background: color-mix(in srgb, var(--surface) 88%, #3a3280 12%);
-  border-color: rgba(220, 210, 255, 0.12);
-}
-
-[data-theme="night"] .node {
-  background: rgba(40, 36, 68, 0.9);
-  border-color: rgba(220, 210, 255, 0.14);
-}
-
-[data-theme="day"] .map {
-  background:
-    radial-gradient(
-      70% 60% at 50% 45%,
-      color-mix(in srgb, var(--accent) 8%, transparent),
-      transparent 65%
-    ),
-    #efeef5;
-  border-color: rgba(34, 30, 48, 0.07);
-}
-
-[data-theme="day"] .panel {
-  background: #f4f2f8;
-  border-color: rgba(34, 30, 48, 0.07);
-  box-shadow: 0 14px 36px rgba(50, 40, 90, 0.05);
-}
-
-[data-theme="day"] .node {
-  background: rgba(244, 242, 248, 0.95);
-  border-color: rgba(34, 30, 48, 0.08);
-}
-
 .constellation {
   position: absolute;
   inset: 0;
@@ -86,18 +38,9 @@
 
 .path {
   fill: none;
-  stroke: color-mix(in srgb, var(--accent) 32%, transparent);
-  stroke-width: 0.55;
+  stroke: color-mix(in srgb, var(--accent) 35%, transparent);
+  stroke-width: 0.6;
   stroke-linecap: round;
-}
-
-.pulse {
-  fill: color-mix(in srgb, var(--accent) 25%, transparent);
-  stroke: var(--accent);
-  stroke-width: 0.4;
-  transition:
-    cx 0.35s ease,
-    cy 0.35s ease;
 }
 
 .you {
@@ -108,7 +51,6 @@
   display: grid;
   place-items: center;
   pointer-events: none;
-  z-index: 1;
 }
 
 .youDot {
@@ -135,7 +77,7 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 12px 9px 9px;
+  padding: 8px 12px 8px 8px;
   border-radius: 999px;
   border: 1px solid var(--line);
   background: var(--chip);
@@ -145,20 +87,18 @@
     border-color 0.2s ease,
     transform 0.2s ease,
     box-shadow 0.2s ease;
-  max-width: 48%;
-  z-index: 2;
-  min-height: 40px;
+  max-width: 46%;
 }
 
 .node:hover,
 .nodeActive {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--line));
   box-shadow: var(--glow);
-  z-index: 3;
+  z-index: 2;
 }
 
 .nodeActive {
-  transform: translate(-50%, -50%) scale(1.05);
+  transform: translate(-50%, -50%) scale(1.04);
 }
 
 .nodeSoon {
@@ -199,19 +139,10 @@
   border-radius: 24px;
   border: 1px solid var(--line);
   background: var(--surface);
-  padding: 22px 22px 24px;
+  padding: 28px 26px;
   display: flex;
   flex-direction: column;
-  min-height: 300px;
-  box-shadow: var(--shadow);
-}
-
-.panelTop {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-bottom: 8px;
+  min-height: 280px;
 }
 
 .panelK {
@@ -221,41 +152,15 @@
   color: var(--accent);
 }
 
-.pager {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 11px;
-  color: var(--muted);
-}
-
-.pagerBtn {
-  width: 32px;
-  height: 32px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: color-mix(in srgb, var(--bg) 40%, var(--surface));
-  display: grid;
-  place-items: center;
-  transition:
-    border-color 0.2s ease,
-    color 0.2s ease;
-}
-
-.pagerBtn:hover {
-  border-color: var(--accent);
-  color: var(--text);
-}
-
 .panelTitle {
-  margin-top: 10px;
+  margin-top: 12px;
   font-size: clamp(26px, 3vw, 34px);
   font-weight: 750;
   letter-spacing: -0.03em;
 }
 
 .panelBody {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 15px;
   line-height: 1.65;
   color: var(--muted);
@@ -291,9 +196,17 @@
   .map {
     min-height: 380px;
   }
+
+  .nodeTitle {
+    font-size: 11.5px;
+  }
 }
 
 @media (max-width: 560px) {
+  .node {
+    padding: 7px 9px 7px 7px;
+  }
+
   .badge {
     display: none;
   }

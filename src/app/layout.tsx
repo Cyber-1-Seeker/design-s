@@ -25,23 +25,9 @@ const mono = JetBrains_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("http://localhost:3000"),
   title: "Atlas — карта роста, а не список дел",
   description:
     "Atlas собирает навыки, план на 12 недель, Dual-Day и доску с живыми виджетами в одну карту личного роста.",
-  openGraph: {
-    title: "Atlas — карта роста, а не список дел",
-    description:
-      "Навыки, план, Dual-Day и живая доска — на одной карте. Без вкладочного хаоса.",
-    images: [{ url: "/images/og-atlas.jpg", width: 1200, height: 675 }],
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Atlas — карта роста",
-    description: "Личная система роста как живая карта.",
-    images: ["/images/og-atlas.jpg"],
-  },
 };
 
 export default function RootLayout({

@@ -2,18 +2,6 @@
   background: var(--bg-elevated);
 }
 
-[data-theme="night"] .section {
-  background: color-mix(in srgb, var(--bg-elevated) 90%, #2a2460 10%);
-}
-
-[data-theme="day"] .section {
-  background: #efedf5;
-}
-
-[data-theme="day"] .num {
-  color: #f8f6ff;
-}
-
 .head {
   max-width: 560px;
   margin-bottom: clamp(36px, 5vw, 52px);

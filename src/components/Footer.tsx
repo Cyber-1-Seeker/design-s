@@ -1,20 +1,15 @@
 "use client";
 
-import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
-import { useTheme } from "./ThemeProvider";
 import styles from "./Footer.module.css";
 
 export function Footer() {
   const reduce = useReducedMotion();
-  const { theme } = useTheme();
-  const isDay = theme === "day";
 
   return (
     <footer className={styles.footer} id="join">
       <div className={`shell ${styles.panel}`}>
         <motion.div
-          className={styles.card}
           {...(reduce
             ? {}
             : {
@@ -24,42 +19,28 @@ export function Footer() {
                 transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
               })}
         >
-          <div className={styles.cardArt} aria-hidden>
-            <Image
-              src={isDay ? "/images/hero-day.jpg" : "/images/hero-night.jpg"}
-              alt=""
-              fill
-              sizes="(max-width: 900px) 100vw, 50vw"
-              className={styles.cardArtImg}
-            />
-            <div className={styles.cardArtVeil} />
-          </div>
-
-          <div className={styles.cardBody}>
-            <div>
-              <p className="eyebrow">следующий шаг</p>
-              <h2 className={`${styles.title} display`}>
-                Открой карту
-                <br />
-                и поставь первую точку
-              </h2>
-              <p className={styles.note}>
-                Один клик — вход в Atlas. Карта, дорожка и живая доска уже
-                ждут. Можно начать с малого.
-              </p>
-            </div>
-            <div className={styles.actions}>
-              <a href="/app" className="btn-primary">
-                Войти в Atlas
-                <span aria-hidden>→</span>
-              </a>
-              <a href="/app" className="btn-secondary">
-                Сразу на доску
-              </a>
-              <p className={`${styles.hint} mono`}>
-                демо · day/night · карта и дорожка
-              </p>
-            </div>
+          <p className="eyebrow">дальше</p>
+          <h2 className={`${styles.title} display`}>
+            Открой карту
+            <br />
+            и поставь первую точку
+          </h2>
+          <p className={styles.note}>
+            Сейчас это вход в Atlas. Следом — главная вкладка и рабочие модули.
+            Без спешки, с ясным следующим шагом.
+          </p>
+          <div className={styles.actions}>
+            <a
+              href="#"
+              className="btn-primary"
+              onClick={(e) => e.preventDefault()}
+            >
+              Войти в Atlas
+              <span aria-hidden>→</span>
+            </a>
+            <a href="#map" className="btn-ghost">
+              Ещё раз посмотреть карту
+            </a>
           </div>
         </motion.div>
       </div>
@@ -68,9 +49,8 @@ export function Footer() {
         <span className="mono">© 2026 Atlas</span>
         <div className={styles.links}>
           <a href="#problem">Зачем</a>
-          <a href="#product">Экраны</a>
-          <a href="#gallery">Образы</a>
-          <a href="/app">Карта</a>
+          <a href="#product">Как выглядит</a>
+          <a href="#map">Карта</a>
         </div>
       </div>
     </footer>

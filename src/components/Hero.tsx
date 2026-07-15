@@ -8,7 +8,7 @@ import styles from "./Hero.module.css";
 const ease = [0.22, 1, 0.36, 1] as const;
 
 export function Hero() {
-  const { theme, modeHint, label } = useTheme();
+  const { theme, modeHint } = useTheme();
   const reduce = useReducedMotion();
   const isDay = theme === "day";
 
@@ -16,9 +16,9 @@ export function Hero() {
     reduce
       ? {}
       : {
-          initial: { opacity: 0, y: 18 },
+          initial: { opacity: 0, y: 20 },
           animate: { opacity: 1, y: 0 },
-          transition: { duration: 0.75, delay, ease },
+          transition: { duration: 0.8, delay, ease },
         };
 
   return (
@@ -59,37 +59,27 @@ export function Hero() {
             <h1 id="hero-title" className={`${styles.title} display`}>
               Карта роста,
               <br />
-              <span className={styles.titleSoft}>а не список дел</span>
+              а не список дел
             </h1>
           </motion.div>
 
-          <motion.p className={styles.tagline} {...fade(0.15)}>
-            Собери навыки, план на 12 недель, дни tech/creative и живую доску
-            в одном месте. Всегда видно, куда ты двигаешься — и что делать
-            дальше.
+          <motion.p className={styles.tagline} {...fade(0.16)}>
+            Навыки, план на 12 недель, дни tech/creative и доска с живыми
+            виджетами — в одной понятной системе. Видно, куда ты двигаешься.
           </motion.p>
 
-          <motion.div className={styles.ctaRow} {...fade(0.22)}>
-            <a href="/app" className={`btn-primary ${styles.ctaMain}`}>
+          <motion.div className={styles.ctaRow} {...fade(0.24)}>
+            <a href="#join" className="btn-primary">
               Открыть Atlas
               <span aria-hidden>→</span>
             </a>
-            <a href="#product" className={`btn-secondary ${styles.ctaAlt}`}>
-              Сначала посмотреть экраны
+            <a href="#product" className="btn-ghost">
+              Как это выглядит
+              <span aria-hidden>↓</span>
             </a>
           </motion.div>
 
-          <motion.div className={styles.trust} {...fade(0.3)}>
-            <span className={styles.trustItem}>
-              <i aria-hidden />4 рабочих модуля
-            </span>
-            <span className={styles.trustItem}>
-              <i aria-hidden />без перегруза
-            </span>
-            <span className={`${styles.trustItem} mono`}>{label}</span>
-          </motion.div>
-
-          <motion.p className={`${styles.mode} mono`} {...fade(0.36)}>
+          <motion.p className={`${styles.mode} mono`} {...fade(0.32)}>
             {modeHint}
           </motion.p>
         </div>
@@ -99,9 +89,9 @@ export function Hero() {
           {...(reduce
             ? {}
             : {
-                initial: { opacity: 0, x: 22 },
+                initial: { opacity: 0, x: 24 },
                 animate: { opacity: 1, x: 0 },
-                transition: { duration: 0.95, delay: 0.1, ease },
+                transition: { duration: 1, delay: 0.12, ease },
               })}
         >
           <div className={styles.plate}>
@@ -123,6 +113,7 @@ export function Hero() {
             />
             <div className={styles.scrim} />
 
+            {/* One HUD chip only — restraint */}
             <div className={styles.chip}>
               <div>
                 <span className={`${styles.chipK} mono`}>сейчас на карте</span>
@@ -131,13 +122,23 @@ export function Hero() {
               <span className={styles.chipVal}>+12 XP</span>
             </div>
           </div>
-
-          <a href="#problem" className={`${styles.scrollCue} mono`}>
-            <span className={styles.scrollMouse} aria-hidden />
-            дальше — зачем это нужно
-          </a>
         </motion.div>
       </div>
+
+      <motion.div className={`shell ${styles.promise}`} {...fade(0.38)}>
+        <div>
+          <strong className="display">4</strong>
+          <span>рабочих пространства</span>
+        </div>
+        <div>
+          <strong className="display">12</strong>
+          <span>недель в цикле плана</span>
+        </div>
+        <div>
+          <strong className="display">1</strong>
+          <span>карта вместо хаоса</span>
+        </div>
+      </motion.div>
     </section>
   );
 }
