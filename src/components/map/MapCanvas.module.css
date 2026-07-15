@@ -1,0 +1,441 @@
+.canvas {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    var(--ambient),
+    var(--bg);
+  cursor: default;
+}
+
+.ambient {
+  position: absolute;
+  inset: 0;
+  opacity: 0.38;
+  pointer-events: none;
+}
+
+[data-theme="day"] .ambient {
+  opacity: 0.22;
+}
+
+.ambientImg {
+  object-fit: cover;
+  object-position: center;
+}
+
+.ambientVeil {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 48%,
+    transparent 10%,
+    var(--bg) 78%
+  );
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.32;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: radial-gradient(ellipse at 50% 48%, #000 22%, transparent 78%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 50% 48%,
+    #000 22%,
+    transparent 78%
+  );
+  pointer-events: none;
+}
+
+.lines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0.5;
+}
+
+.lines path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 38%, transparent);
+  stroke-width: 0.35;
+  stroke-dasharray: 1.2 1.4;
+}
+
+/* First-run coach */
+.coach {
+  position: absolute;
+  left: 50%;
+  top: 76px;
+  transform: translateX(-50%);
+  z-index: 15;
+  width: min(420px, calc(100% - 32px));
+  padding: 14px 16px 16px;
+  border-radius: 18px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+  pointer-events: none;
+}
+
+.coachK {
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.coachList {
+  display: grid;
+  gap: 6px;
+  list-style: none;
+}
+
+.coachList li {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.coachList b {
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+}
+
+.coachList em {
+  font-style: normal;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.you {
+  position: absolute;
+  left: 48%;
+  top: 46%;
+  transform: translate(-50%, -50%);
+  z-index: 5;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+.youCore {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--accent-hot);
+  box-shadow:
+    0 0 0 10px color-mix(in srgb, var(--accent-hot) 14%, transparent),
+    0 0 36px color-mix(in srgb, var(--accent-hot) 40%, transparent);
+  animation: youPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes youPulse {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 8px color-mix(in srgb, var(--accent-hot) 12%, transparent),
+      0 0 28px color-mix(in srgb, var(--accent-hot) 35%, transparent);
+  }
+  50% {
+    box-shadow:
+      0 0 0 14px color-mix(in srgb, var(--accent-hot) 8%, transparent),
+      0 0 40px color-mix(in srgb, var(--accent-hot) 45%, transparent);
+  }
+}
+
+.youLabel {
+  margin-top: 10px;
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.territory {
+  position: absolute;
+  border-radius: 26px;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 38%, var(--line));
+  background:
+    radial-gradient(
+      120% 90% at 20% 10%,
+      color-mix(in srgb, var(--t-accent) 20%, transparent),
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  box-shadow: var(--shadow);
+  padding: 16px 16px 14px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  transition:
+    transform 0.28s ease,
+    border-color 0.28s ease,
+    box-shadow 0.28s ease,
+    opacity 0.28s ease,
+    filter 0.28s ease;
+  z-index: 2;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.territory::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.territory:hover {
+  transform: translateY(-3px) scale(1.015);
+  border-color: color-mix(in srgb, var(--t-accent) 60%, var(--line));
+  box-shadow:
+    0 0 44px color-mix(in srgb, var(--t-accent) 20%, transparent),
+    var(--shadow);
+  z-index: 4;
+}
+
+.territory:focus-visible {
+  outline: 2px solid var(--t-accent);
+  outline-offset: 3px;
+}
+
+.territoryOn {
+  z-index: 6;
+  border-color: color-mix(in srgb, var(--t-accent) 75%, var(--line));
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--t-accent) 35%, transparent),
+    0 0 56px color-mix(in srgb, var(--t-accent) 24%, transparent),
+    var(--shadow);
+  transform: scale(1.025);
+}
+
+.territoryDim {
+  opacity: 0.34;
+  filter: saturate(0.65);
+}
+
+.tTop {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tCode {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  color: var(--t-accent);
+}
+
+.tCount {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: color-mix(in srgb, var(--t-accent) 16%, transparent);
+  color: var(--t-accent);
+  border: 1px solid color-mix(in srgb, var(--t-accent) 28%, transparent);
+}
+
+.tTitle {
+  font-size: clamp(19px, 2.3vw, 27px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  margin-top: 2px;
+}
+
+.tSub {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.tEnter {
+  margin-top: auto;
+  padding-top: 14px;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--t-accent);
+}
+
+.pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  z-index: 8;
+  min-width: 132px;
+  max-width: 176px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.1);
+  text-align: left;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  cursor: pointer;
+}
+
+.pin:hover {
+  transform: translate(-50%, -56%);
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--line));
+  z-index: 10;
+}
+
+.pin:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.pinOn {
+  border-color: color-mix(in srgb, var(--accent) 65%, var(--line));
+  box-shadow: var(--glow);
+  z-index: 12;
+  transform: translate(-50%, -56%) scale(1.05);
+}
+
+.pinDim {
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+.pinKind {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+
+.pinTitle {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+
+.pinMeta {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.horizon {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px dashed color-mix(in srgb, var(--muted) 40%, transparent);
+  background: color-mix(in srgb, var(--surface) 45%, transparent);
+  opacity: 0.5;
+  pointer-events: none;
+}
+
+.horizon span {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.horizon em {
+  font-style: normal;
+  font-size: 11px;
+  color: var(--accent-hot);
+}
+
+.horizonL {
+  left: 2%;
+  bottom: 4%;
+}
+
+.horizonR {
+  right: 2%;
+  bottom: 4%;
+}
+
+@media (max-width: 900px) {
+  .coach {
+    top: 70px;
+    padding: 12px 14px;
+  }
+
+  .coachList li {
+    font-size: 12px;
+  }
+
+  .pin {
+    min-width: 110px;
+    max-width: 148px;
+    padding: 8px 10px;
+  }
+
+  .pinTitle {
+    font-size: 11.5px;
+  }
+
+  .territory {
+    padding: 12px;
+    border-radius: 18px;
+  }
+
+  .tTitle {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 640px) {
+  .pinMeta {
+    display: none;
+  }
+
+  .horizon {
+    display: none;
+  }
+
+  .coach {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .youCore {
+    animation: none;
+  }
+}

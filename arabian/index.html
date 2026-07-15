@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NOOR — арабский будущего</title>
+<meta name="description" content="NOOR — футуристичный сайт-инструмент для изучения арабского: алфавит, звук, словарь, грамматика и практика. Не средневековье — неон, интерфейс, система.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Orbitron:wght@500;600;700&family=Manrope:wght@300;400;500;600;700&family=Syne:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #07060a;
+    --bg-2: #0e0c10;
+    --surface: #141018;
+    --surface-2: #1a1520;
+    --cyan: #2de2e6;
+    --cyan-soft: #7af5f7;
+    --gold: #d4a84b;
+    --gold-soft: #f0d08a;
+    --gold-deep: #b8892e;
+    --cream: #f7f1e6;
+    --muted: #9a9088;
+    --line: rgba(247, 241, 230, 0.1);
+    --glass: rgba(14, 12, 16, 0.55);
+    --glass-border: rgba(212, 168, 75, 0.22);
+    --glow-cyan: 0 0 48px rgba(45, 226, 230, 0.32);
+    --glow-gold: 0 0 48px rgba(212, 168, 75, 0.32);
+    --radius: 20px;
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--cream);
+    font-family: 'Manrope', system-ui, sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  button { font: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+  ::selection { background: var(--gold); color: #1a1208; }
+
+  .display {
+    font-family: 'Syne', system-ui, sans-serif;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+  .tech {
+    font-family: 'Orbitron', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .arabic {
+    font-family: 'Amiri', 'Times New Roman', serif;
+    direction: rtl;
+  }
+  .eyebrow {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--cyan);
+  }
+  .shell {
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+  }
+
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2px; width: 0; z-index: 100;
+    background: linear-gradient(90deg, var(--gold), var(--cyan), var(--gold-soft));
+    box-shadow: 0 0 14px rgba(212, 168, 75, 0.55);
+  }
+
+  /* NAV */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 20px 5vw;
+    transition: background .35s, border-color .35s, backdrop-filter .35s;
+    border-bottom: 1px solid transparent;
+  }
+  .nav.scrolled {
+    background: rgba(5, 6, 12, 0.78);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-bottom-color: var(--line);
+  }
+  .nav-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 15px; font-weight: 700; letter-spacing: 0.22em;
+  }
+  .nav-brand .mark {
+    width: 9px; height: 9px; border-radius: 2px;
+    background: linear-gradient(135deg, var(--gold), var(--cyan));
+    box-shadow: 0 0 12px rgba(212, 168, 75, 0.75);
+    transform: rotate(45deg);
+  }
+  .nav-brand .ar {
+    font-family: 'Amiri', serif;
+    letter-spacing: 0;
+    font-size: 18px;
+    color: var(--gold-soft);
+  }
+  .nav-pills {
+    display: flex; gap: 4px; padding: 5px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    backdrop-filter: blur(12px);
+  }
+  .nav-pills a {
+    padding: 9px 15px; border-radius: 999px;
+    font-size: 12px; color: var(--muted);
+    transition: .25s;
+  }
+  .nav-pills a:hover {
+    color: var(--cream);
+    background: rgba(45, 226, 230, 0.08);
+  }
+  .nav-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 18px; border-radius: 999px;
+    border: 1px solid rgba(212, 168, 75, 0.45);
+    background: linear-gradient(135deg, rgba(212,168,75,0.14), rgba(45,226,230,0.1));
+    font-size: 12px; font-weight: 700;
+    letter-spacing: 0.04em;
+    transition: .25s;
+  }
+  .nav-cta:hover {
+    box-shadow: var(--glow-gold);
+    border-color: var(--gold);
+  }
+  .nav-burger {
+    display: none; width: 42px; height: 42px;
+    border-radius: 12px; border: 1px solid var(--line);
+    flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  }
+  .nav-burger span { width: 16px; height: 1.5px; background: var(--cream); display: block; }
+
+  /* HERO */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 100px 0 48px;
+    overflow: hidden;
+  }
+  .hero-bg { position: absolute; inset: 0; z-index: 0; }
+  .hero-bg img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    transform: scale(1.05);
+    filter: saturate(1.15) contrast(1.05);
+  }
+  .hero-bg::after {
+    content: "";
+    position: absolute; inset: 0;
+    background:
+      linear-gradient(90deg, rgba(7,6,10,0.95) 0%, rgba(7,6,10,0.72) 38%, rgba(7,6,10,0.22) 62%, rgba(7,6,10,0.55) 100%),
+      linear-gradient(180deg, rgba(7,6,10,0.5) 0%, transparent 30%, transparent 50%, rgba(7,6,10,0.9) 85%, #07060a 100%),
+      radial-gradient(ellipse 50% 45% at 72% 40%, rgba(212,168,75,0.22), transparent 60%),
+      radial-gradient(ellipse 40% 40% at 20% 70%, rgba(45,226,230,0.14), transparent 55%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; z-index: 1; pointer-events: none;
+    background-image:
+      linear-gradient(rgba(212,168,75,0.05) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(45,226,230,0.05) 1px, transparent 1px);
+    background-size: 80px 80px;
+    mask-image: linear-gradient(180deg, transparent, #000 25%, #000 70%, transparent);
+    opacity: 0.55;
+  }
+  .hero-inner {
+    position: relative; z-index: 2;
+    width: min(1180px, calc(100% - 48px));
+    margin-inline: auto;
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: end;
+  }
+  .hero-kicker {
+    display: inline-flex; align-items: center; gap: 10px;
+    margin-bottom: 18px;
+    opacity: 0; animation: rise .9s var(--ease) .1s forwards;
+  }
+  .hero-kicker::before {
+    content: ""; width: 22px; height: 1px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+  }
+  .hero-wordmark {
+    font-family: 'Orbitron', monospace;
+    font-size: clamp(14px, 1.5vw, 16px);
+    letter-spacing: 0.45em;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+    opacity: 0; animation: rise .9s var(--ease) .18s forwards;
+  }
+  .hero-title {
+    font-size: clamp(42px, 6.8vw, 84px);
+    margin-bottom: 14px;
+    opacity: 0; animation: rise 1s var(--ease) .26s forwards;
+  }
+  .hero-title .glow {
+    background: linear-gradient(110deg, var(--cream) 10%, var(--gold-soft) 45%, var(--cyan-soft) 90%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-ar {
+    font-size: clamp(26px, 3.2vw, 38px);
+    color: var(--cyan-soft);
+    margin-bottom: 18px;
+    opacity: 0; animation: rise 1s var(--ease) .34s forwards;
+  }
+  .hero-lead {
+    font-size: clamp(14px, 1.3vw, 16.5px);
+    color: rgba(238,242,255,0.78);
+    max-width: 460px;
+    margin-bottom: 28px;
+    opacity: 0; animation: rise 1s var(--ease) .42s forwards;
+  }
+  .hero-actions {
+    display: flex; flex-wrap: wrap; gap: 12px;
+    margin-bottom: 32px;
+    opacity: 0; animation: rise 1s var(--ease) .5s forwards;
+  }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: 999px;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold) 45%, var(--gold-deep));
+    color: #1a1208;
+    font-weight: 800; font-size: 13px;
+    box-shadow: 0 12px 40px rgba(212, 168, 75, 0.35);
+    transition: transform .3s var(--ease), box-shadow .3s;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 50px rgba(45, 226, 230, 0.28), 0 12px 40px rgba(212, 168, 75, 0.35);
+  }
+  .btn-ghost {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 13px 20px; border-radius: 999px;
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    font-size: 13px; font-weight: 600;
+    backdrop-filter: blur(10px);
+    transition: .25s;
+  }
+  .btn-ghost:hover {
+    border-color: rgba(212,168,75,0.45);
+    background: rgba(212,168,75,0.08);
+  }
+  .hero-meta {
+    display: flex; flex-wrap: wrap; gap: 18px;
+    opacity: 0; animation: rise 1s var(--ease) .58s forwards;
+  }
+  .hero-meta span {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .hero-meta i {
+    width: 6px; height: 6px; border-radius: 1px;
+    background: var(--gold);
+    box-shadow: 0 0 8px var(--gold);
+    transform: rotate(45deg);
+  }
+
+  .hero-side {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 14px;
+    opacity: 0; animation: rise 1s var(--ease) .55s forwards;
+  }
+  .glass-card {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-radius: 16px;
+    padding: 16px 18px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+  }
+  .hero-chip {
+    max-width: 280px;
+    text-align: right;
+  }
+  .hero-chip .label {
+    font-family: 'Orbitron', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--gold);
+    margin-bottom: 8px;
+  }
+  .hero-chip p {
+    font-size: 14px;
+    line-height: 1.45;
+    color: rgba(238,242,255,0.88);
+  }
+  .hero-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 8px; width: 100%; max-width: 300px;
+  }
+  .hero-stat {
+    text-align: center; padding: 12px 6px;
+  }
+  .hero-stat strong {
+    display: block;
+    font-family: 'Orbitron', monospace;
+    font-size: 18px;
+    color: var(--gold-soft);
+    margin-bottom: 4px;
+  }
+  .hero-stat span {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .scroll-hint {
+    position: absolute; bottom: 28px; right: 5vw; z-index: 3;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 10px; letter-spacing: 0.18em;
+    color: var(--muted);
+    opacity: 0; animation: rise 1s var(--ease) .8s forwards;
+  }
+  .scroll-hint .dot {
+    width: 28px; height: 28px; border-radius: 50%;
+    border: 1px solid rgba(212,168,75,0.4);
+    display: grid; place-items: center;
+    animation: bounce 2s ease-in-out infinite;
+  }
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+  @keyframes pulse-line {
+    0%, 100% { opacity: 0.4; }
+    50% { opacity: 1; }
+  }
+
+  /* sections */
+  .section { padding: 100px 0; }
+  .section-head {
+    display: grid; grid-template-columns: 1fr 1.15fr;
+    gap: 32px; align-items: end; margin-bottom: 48px;
+  }
+  .section-head h2 { font-size: clamp(34px, 4.8vw, 54px); }
+  .section-head p { color: var(--muted); font-size: 15px; max-width: 440px; }
+  .reveal {
+    opacity: 0; transform: translateY(26px);
+    transition: opacity .85s var(--ease), transform .85s var(--ease);
+  }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* about */
+  .about { padding: 72px 0 36px; }
+  .about-grid {
+    display: grid; grid-template-columns: 0.9fr 1.35fr 0.9fr;
+    gap: 24px; align-items: start;
+  }
+  .about-grid h3 { font-size: clamp(30px, 3.8vw, 42px); }
+  .about-grid .center p {
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.45;
+    color: rgba(238,242,255,0.9);
+    font-weight: 500;
+  }
+  .about-grid .right h4 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; margin-bottom: 10px;
+  }
+  .about-grid .right p { color: var(--muted); font-size: 13.5px; margin-bottom: 16px; }
+  .about-grid .right { text-align: right; }
+
+  /* signal panel */
+  .signal { padding: 36px 0 90px; }
+  .signal-panel {
+    display: grid; grid-template-columns: 1.1fr 0.9fr;
+    min-height: 460px; border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .signal-copy {
+    padding: clamp(32px, 5vw, 56px);
+    display: flex; flex-direction: column; justify-content: center; gap: 16px;
+    background:
+      radial-gradient(ellipse 70% 60% at 0% 100%, rgba(212,168,75,0.14), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 100% 0%, rgba(45,226,230,0.12), transparent 50%),
+      linear-gradient(160deg, #161218, #0c0a0e);
+  }
+  .signal-copy .num {
+    font-family: 'Orbitron', monospace;
+    font-size: 11px; letter-spacing: 0.18em; color: var(--cyan);
+  }
+  .signal-copy h2 { font-size: clamp(30px, 3.8vw, 46px); max-width: 16ch; }
+  .signal-copy p { color: var(--muted); max-width: 44ch; font-size: 14.5px; }
+  .signal-copy .line {
+    width: 48px; height: 2px;
+    background: linear-gradient(90deg, var(--gold), var(--cyan));
+  }
+  .signal-visual { position: relative; min-height: 320px; }
+  .signal-visual img { width: 100%; height: 100%; object-fit: cover; }
+  .signal-visual::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(90deg, rgba(10,11,20,0.65), transparent 45%);
+  }
+
+  /* problem */
+  .problem { padding: 20px 0 90px; }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+  }
+  .problem-card {
+    padding: 26px 22px; border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: linear-gradient(165deg, rgba(45,226,230,0.04), transparent 55%), var(--surface);
+    transition: .3s var(--ease);
+  }
+  .problem-card:hover {
+    border-color: rgba(212,168,75,0.4);
+    transform: translateY(-4px);
+    box-shadow: var(--glow-gold);
+  }
+  .problem-card .icon {
+    width: 40px; height: 40px; border-radius: 10px;
+    display: grid; place-items: center;
+    margin-bottom: 16px;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px; color: var(--gold);
+    background: rgba(212,168,75,0.1);
+    border: 1px solid rgba(212,168,75,0.28);
+  }
+  .problem-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; margin-bottom: 8px;
+  }
+  .problem-card p { color: var(--muted); font-size: 13.5px; }
+
+  /* how */
+  .how {
+    padding: 90px 0;
+    background:
+      radial-gradient(ellipse 70% 50% at 50% 0%, rgba(212,168,75,0.09), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 80% 80%, rgba(45,226,230,0.06), transparent 50%),
+      var(--bg);
+  }
+  .steps {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+    counter-reset: step;
+  }
+  .step {
+    position: relative;
+    padding: 24px 20px; border-radius: var(--radius);
+    border: 1px solid var(--line);
+    background: rgba(255,255,255,0.02);
+    min-height: 230px; overflow: hidden;
+  }
+  .step::before {
+    counter-increment: step;
+    content: "0" counter(step);
+    position: absolute; top: 14px; right: 16px;
+    font-family: 'Orbitron', monospace;
+    font-size: 28px;
+    color: rgba(45,226,230,0.14);
+  }
+  .step .badge {
+    display: inline-block; margin-bottom: 24px;
+    padding: 5px 10px; border-radius: 999px;
+    font-family: 'Orbitron', monospace;
+    font-size: 9px; letter-spacing: 0.14em;
+    color: var(--gold-soft);
+    border: 1px solid rgba(212,168,75,0.35);
+    background: rgba(212,168,75,0.1);
+  }
+  .step h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px; margin-bottom: 8px;
+  }
+  .step p { color: var(--muted); font-size: 13px; }
+
+  /* tools */
+  .tools { padding: 90px 0; }
+  .tools-stage {
+    position: relative; border-radius: 24px; overflow: hidden;
+    border: 1px solid var(--line);
+    padding: clamp(32px, 5vw, 56px);
+    isolation: isolate;
+  }
+  .tools-stage > img.bg {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.32; z-index: -2;
+  }
+  .tools-stage::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      linear-gradient(180deg, rgba(7,6,10,0.55), rgba(7,6,10,0.9)),
+      radial-gradient(ellipse 55% 50% at 85% 15%, rgba(212,168,75,0.2), transparent 50%),
+      radial-gradient(ellipse 40% 40% at 10% 80%, rgba(45,226,230,0.16), transparent 50%);
+  }
+  .tools-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 12px; margin-top: 36px;
+  }
+  .tool-card {
+    padding: 22px; border-radius: 16px;
+    background: rgba(8, 10, 22, 0.65);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    transition: .35s var(--ease);
+  }
+  .tool-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(212,168,75,0.45);
+    box-shadow: var(--glow-gold);
+  }
+  .tool-card .top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 24px;
+  }
+  .tool-card .ar-letter {
+    font-family: 'Amiri', serif;
+    font-size: 34px; color: var(--gold-soft); line-height: 1;
+    text-shadow: 0 0 18px rgba(212,168,75,0.45);
+  }
+  .tool-card .tag {
+    font-family: 'Orbitron', monospace;
+    font-size: 9px; letter-spacing: 0.14em;
+    color: var(--muted);
+    padding: 5px 9px; border-radius: 999px;
+    border: 1px solid var(--line);
+  }
+  .tool-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 22px; margin-bottom: 6px;
+  }
+  .tool-card p { color: var(--muted); font-size: 13px; }
+
+  /* vibe / gallery */
+  .vibe { padding: 90px 0; }
+  .vibe-layout {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 16px;
+  }
+  .vibe-main {
+    position: relative; border-radius: 24px; overflow: hidden;
+    min-height: 500px; border: 1px solid var(--line);
+  }
+  .vibe-main img { width: 100%; height: 100%; object-fit: cover; }
+  .vibe-main .overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 28%, rgba(7,6,10,0.94));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 32px;
+  }
+  .vibe-main h3 { font-size: clamp(28px, 3.2vw, 40px); margin-bottom: 8px; }
+  .vibe-main p { color: rgba(238,242,255,0.72); max-width: 36ch; font-size: 14px; }
+  .vibe-stack { display: grid; grid-template-rows: 1fr 1fr; gap: 16px; }
+  .vibe-card {
+    position: relative; border-radius: 20px; overflow: hidden;
+    border: 1px solid var(--line); min-height: 230px;
+  }
+  .vibe-card img { width: 100%; height: 100%; object-fit: cover; }
+  .vibe-card .cap {
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, transparent 35%, rgba(7,6,10,0.92));
+    display: flex; flex-direction: column; justify-content: flex-end;
+    padding: 22px;
+  }
+  .vibe-card h4 { font-family: 'Syne', sans-serif; font-size: 20px; }
+  .vibe-card p { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+
+  /* finale */
+  .finale { padding: 50px 0 110px; }
+  .finale-panel {
+    position: relative; border-radius: 28px; overflow: hidden;
+    border: 1px solid var(--line);
+    padding: clamp(48px, 8vw, 88px) clamp(24px, 6vw, 72px);
+    text-align: center; isolation: isolate;
+  }
+  .finale-panel > img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; opacity: 0.3; z-index: -2;
+  }
+  .finale-panel::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background:
+      radial-gradient(ellipse 50% 55% at 50% 40%, rgba(212,168,75,0.16), transparent 60%),
+      radial-gradient(ellipse 40% 40% at 70% 60%, rgba(45,226,230,0.14), transparent 55%),
+      linear-gradient(180deg, rgba(7,6,10,0.72), rgba(7,6,10,0.94));
+  }
+  .finale-panel .ar {
+    font-size: clamp(30px, 4.5vw, 48px);
+    color: var(--gold-soft);
+    text-shadow: 0 0 24px rgba(212,168,75,0.4), 0 0 40px rgba(45,226,230,0.2);
+    margin-bottom: 10px;
+  }
+  .finale-panel h2 {
+    font-size: clamp(34px, 5.2vw, 60px);
+    margin-bottom: 14px;
+  }
+  .finale-panel p {
+    color: var(--muted); max-width: 46ch;
+    margin: 0 auto 28px; font-size: 15px;
+  }
+  .finale-actions {
+    display: flex; justify-content: center; flex-wrap: wrap; gap: 12px;
+  }
+
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 32px 0 44px;
+  }
+  .footer-row {
+    display: flex; flex-wrap: wrap; align-items: center;
+    justify-content: space-between; gap: 16px;
+  }
+  .footer-brand {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Orbitron', monospace;
+    font-size: 13px; letter-spacing: 0.18em;
+  }
+  .footer-links { display: flex; gap: 22px; font-size: 13px; color: var(--muted); }
+  .footer-links a:hover { color: var(--gold-soft); }
+  .footer-copy {
+    width: 100%; margin-top: 20px; padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 12px; color: var(--muted);
+    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px;
+  }
+
+  .drawer {
+    position: fixed; inset: 0; z-index: 60;
+    background: rgba(7,6,10,0.96);
+    backdrop-filter: blur(16px);
+    display: none; flex-direction: column; padding: 24px;
+  }
+  .drawer.open { display: flex; }
+  .drawer-top {
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: 40px;
+  }
+  .drawer nav { display: flex; flex-direction: column; gap: 6px; }
+  .drawer nav a {
+    font-family: 'Syne', sans-serif;
+    font-size: 32px; padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .drawer .close {
+    width: 42px; height: 42px; border-radius: 12px;
+    border: 1px solid var(--line); font-size: 20px;
+  }
+
+  @media (max-width: 980px) {
+    .nav-pills { display: none; }
+    .nav-burger { display: flex; }
+    .hero-inner { grid-template-columns: 1fr; }
+    .hero-side { align-items: flex-start; }
+    .hero-chip { text-align: left; max-width: 100%; }
+    .hero-stats { max-width: 100%; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-grid .right { text-align: left; }
+    .section-head { grid-template-columns: 1fr; gap: 14px; }
+    .signal-panel { grid-template-columns: 1fr; }
+    .problem-grid { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .tools-grid { grid-template-columns: 1fr 1fr; }
+    .vibe-layout { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 560px) {
+    .shell, .hero-inner { width: calc(100% - 32px); }
+    .steps, .tools-grid { grid-template-columns: 1fr; }
+    .scroll-hint { display: none; }
+    .hero-title { font-size: 40px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+  <div class="scroll-progress" id="progress"></div>
+
+  <header class="nav" id="nav">
+    <a href="#top" class="nav-brand">
+      <span class="mark" aria-hidden="true"></span>
+      NOOR
+      <span class="ar arabic">نور</span>
+    </a>
+    <nav class="nav-pills" aria-label="Навигация">
+      <a href="#about">О проекте</a>
+      <a href="#how">Система</a>
+      <a href="#tools">Модули</a>
+      <a href="#vibe">Вайб</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:10px">
+      <a href="cyber/index.html" class="nav-cta" style="border-color:rgba(45,226,230,0.45);background:linear-gradient(135deg,rgba(45,226,230,0.1),rgba(212,168,75,0.08))">Cyber edition →</a>
+      <a href="#start" class="nav-cta">Запустить <span>→</span></a>
+      <button class="nav-burger" id="burger" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-top">
+      <span class="nav-brand">NOOR <span class="ar arabic">نور</span></span>
+      <button class="close" id="drawerClose" aria-label="Закрыть">×</button>
+    </div>
+    <nav>
+      <a href="#about">О проекте</a>
+      <a href="#how">Система</a>
+      <a href="#tools">Модули</a>
+      <a href="#vibe">Вайб</a>
+      <a href="#start">Запустить</a>
+      <a href="cyber/index.html">Cyber edition</a>
+    </nav>
+  </div>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="images/hero.jpg" alt="" fetchpriority="high">
+      </div>
+      <div class="hero-grid-lines" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-kicker">language OS · arabic next</p>
+          <p class="hero-wordmark">NOOR // v0.1</p>
+          <h1 id="hero-title" class="display hero-title">
+            Арабский<br>
+            <span class="glow">не из учебника</span>
+          </h1>
+          <p class="arabic hero-ar">العربية · الآن</p>
+          <p class="hero-lead">
+            Сайт-инструмент, где алфавит, звук, слова и практика живут
+            как интерфейс: золото арабской эстетики × cyan-неон. Без скучного
+            «прошлого» в голове. Язык как продукт настоящего.
+          </p>
+          <div class="hero-actions">
+            <a href="#start" class="btn-primary">Открыть NOOR <span aria-hidden="true">→</span></a>
+            <a href="#how" class="btn-ghost">Как устроена система</a>
+          </div>
+          <div class="hero-meta">
+            <span><i></i>28 букв · live audio</span>
+            <span><i></i>6 core-модулей</span>
+            <span><i></i>daily loop</span>
+          </div>
+        </div>
+
+        <aside class="hero-side">
+          <div class="glass-card hero-chip">
+            <div class="label">// signal</div>
+            <p>Арабский — это не музей. Это живой код коммуникации. NOOR переводит его в современный UX.</p>
+          </div>
+          <div class="glass-card hero-stats">
+            <div class="hero-stat">
+              <strong>28</strong>
+              <span>букв</span>
+            </div>
+            <div class="hero-stat">
+              <strong>6</strong>
+              <span>модулей</span>
+            </div>
+            <div class="hero-stat">
+              <strong>∞</strong>
+              <span>loop</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="dot">↓</span>
+        SCROLL
+      </div>
+    </section>
+
+    <section class="about shell" id="about">
+      <div class="about-grid">
+        <div class="reveal">
+          <p class="eyebrow" style="margin-bottom:12px">Who we are</p>
+          <h3 class="display">Не курс.<br>Операционка.</h3>
+        </div>
+        <div class="center reveal" style="transition-delay:.08s">
+          <p>
+            NOOR — это смесь арабской эстетики и digital-future: золото и неон,
+            чёткий интерфейс и привычки, которые реально закрепляют язык.
+            Красота здесь — не декор, а причина возвращаться.
+          </p>
+        </div>
+        <div class="right reveal" style="transition-delay:.14s">
+          <h4>Boot sequence</h4>
+          <p>От первой буквы до живого разговора — в одном ритме, одном UI, одной эстетике.</p>
+          <a href="#tools" class="btn-ghost">Смотреть модули →</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="signal shell">
+      <div class="signal-panel reveal">
+        <div class="signal-copy">
+          <span class="num">01 — PROTOCOL</span>
+          <h2 class="display">Сбрасываем старый образ языка</h2>
+          <div class="line"></div>
+          <p>
+            Арабский часто рисуют как «далёкое прошлое». Мы делаем обратное:
+            неон, город, интерфейс, скорость. Ты учишь современный инструмент общения —
+            с алфавитом, аудио, словарём и daily-практикой в одной системе.
+          </p>
+        </div>
+        <div class="signal-visual">
+          <img src="images/about.jpg" alt="Неоновый портал">
+        </div>
+      </div>
+    </section>
+
+    <section class="problem shell">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow" style="margin-bottom:10px">Bug list</p>
+          <h2 class="display">Почему язык<br>«ломается»</h2>
+        </div>
+        <p class="reveal" style="transition-delay:.08s">
+          Проблема не в сложности букв. Проблема — в холодных инструментах
+          и устаревшем вайбе. Меняем оба.
+        </p>
+      </div>
+      <div class="problem-grid">
+        <article class="problem-card reveal">
+          <div class="icon">01</div>
+          <h3>Скучный UI</h3>
+          <p>Таблицы без голоса, серые экраны, нулевое желание открыть завтра.</p>
+        </article>
+        <article class="problem-card reveal" style="transition-delay:.08s">
+          <div class="icon">02</div>
+          <h3>Фрагменты</h3>
+          <p>Алфавит тут, слова там, грамматика ещё где-то. Фокус рассыпается.</p>
+        </article>
+        <article class="problem-card reveal" style="transition-delay:.16s">
+          <div class="icon">03</div>
+          <h3>Нет loop</h3>
+          <p>Без ежедневного короткого цикла язык остаётся «когда-нибудь».</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="shell">
+        <div class="section-head">
+          <div class="reveal">
+            <p class="eyebrow" style="margin-bottom:10px">System flow</p>
+            <h2 class="display">Как NOOR<br>ведёт тебя</h2>
+          </div>
+          <p class="reveal" style="transition-delay:.08s">
+            Четыре шага. Как загрузка системы: от сигнала до стабильного daily-loop.
+          </p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <span class="badge">SYNC</span>
+            <h3>Поймай сигнал</h3>
+            <p>28 букв, формы, звук. Сразу слышишь и видишь — без скучных простыней.</p>
+          </article>
+          <article class="step reveal" style="transition-delay:.08s">
+            <span class="badge">BUILD</span>
+            <h3>Собери лексику</h3>
+            <p>Слова с огласовками, аудио и контекстом. Не мёртвые списки.</p>
+          </article>
+          <article class="step reveal" style="transition-delay:.14s">
+            <span class="badge">PARSE</span>
+            <h3>Разбери логику</h3>
+            <p>Корни, модели, грамматика — только то, что открывает смысл.</p>
+          </article>
+          <article class="step reveal" style="transition-delay:.2s">
+            <span class="badge">LOOP</span>
+            <h3>Закрепи в деле</h3>
+            <p>Короткие сессии: чтение, слух, ответы. Ритуал, не марафон.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="tools shell" id="tools">
+      <div class="tools-stage reveal">
+        <img class="bg" src="images/ambient.jpg" alt="">
+        <div class="section-head" style="margin-bottom:0">
+          <div>
+            <p class="eyebrow" style="margin-bottom:10px">Core modules</p>
+            <h2 class="display">Весь стек<br>в одном NOOR</h2>
+          </div>
+          <p>
+            Шесть модулей вместо десятка вкладок. Заходишь — и сразу видишь,
+            что качать сегодня.
+          </p>
+        </div>
+        <div class="tools-grid">
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ا</span>
+              <span class="tag">M01</span>
+            </div>
+            <h3>Алфавит</h3>
+            <p>Формы, соединения, огласовки. Пиши и читай с первого дня.</p>
+          </article>
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ص</span>
+              <span class="tag">M02</span>
+            </div>
+            <h3>Звук</h3>
+            <p>Фонетика, которой нет в русском — с образцом и тренировкой.</p>
+          </article>
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ك</span>
+              <span class="tag">M03</span>
+            </div>
+            <h3>Словарь</h3>
+            <p>Темы, корни, карточки, контекст. Лексика как база данных.</p>
+          </article>
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ن</span>
+              <span class="tag">M04</span>
+            </div>
+            <h3>Грамматика</h3>
+            <p>Структура без академического тумана. Только рабочие правила.</p>
+          </article>
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ح</span>
+              <span class="tag">M05</span>
+            </div>
+            <h3>Практика</h3>
+            <p>Микро-сессии, репетиция, прогресс. Daily loop встроен.</p>
+          </article>
+          <article class="tool-card">
+            <div class="top">
+              <span class="ar-letter arabic">ق</span>
+              <span class="tag">M06</span>
+            </div>
+            <h3>Контекст</h3>
+            <p>Фразы, медиа, street-use: как язык звучит сейчас, в реальной жизни.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="vibe shell" id="vibe">
+      <div class="section-head">
+        <div class="reveal">
+          <p class="eyebrow" style="margin-bottom:10px">Aesthetic</p>
+          <h2 class="display">Вайб, который<br>держит фокус</h2>
+        </div>
+        <p class="reveal" style="transition-delay:.08s">
+          Золото, cyan-неон, геометрия, притяжение. Дизайн NOOR сделан так,
+          чтобы арабский ощущался современным — и чтобы хотелось открыть ещё раз.
+        </p>
+      </div>
+      <div class="vibe-layout">
+        <div class="vibe-main reveal">
+          <img src="images/neon-script.jpg" alt="Неоновые арабские формы">
+          <div class="overlay">
+            <p class="eyebrow" style="margin-bottom:8px">// letterforms</p>
+            <h3 class="display">Буквы как интерфейс</h3>
+            <p>Форма — часть UX. Ты учишься видеть знак, а не «чужой код».</p>
+          </div>
+        </div>
+        <div class="vibe-stack">
+          <article class="vibe-card reveal" style="transition-delay:.08s">
+            <img src="images/portrait.jpg" alt="Cyber beauty portrait">
+            <div class="cap">
+              <h4>Притяжение</h4>
+              <p>Эстетика, которая возвращает к сессии</p>
+            </div>
+          </article>
+          <article class="vibe-card reveal" style="transition-delay:.14s">
+            <img src="images/tools.jpg" alt="Holo interface">
+            <div class="cap">
+              <h4>Инструмент, не декор</h4>
+              <p>Каждый экран — действие, не фон</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="finale shell" id="start">
+      <div class="finale-panel reveal">
+        <img src="images/ambient.jpg" alt="">
+        <p class="arabic ar">ابدأ · الآن</p>
+        <h2 class="display">Запусти цикл<br>обучения</h2>
+        <p>
+          Сейчас это intro-портал в будущий сайт-инструмент.
+          Дальше — алфавит, звук, словарь и daily practice в том же вайбе.
+        </p>
+        <div class="finale-actions">
+          <a href="#tools" class="btn-primary">Смотреть модули →</a>
+          <a href="cyber/index.html" class="btn-ghost">Cyber edition</a>
+          <a href="#top" class="btn-ghost">Наверх</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="shell footer-row">
+      <div class="footer-brand">
+        <span class="mark" style="width:8px;height:8px;border-radius:2px;background:linear-gradient(135deg,var(--gold),var(--cyan));display:inline-block;box-shadow:0 0 10px var(--gold);transform:rotate(45deg)"></span>
+        NOOR
+        <span class="arabic" style="color:var(--gold-soft);font-family:'Amiri',serif;letter-spacing:0">نور</span>
+      </div>
+      <div class="footer-links">
+        <a href="#about">О проекте</a>
+        <a href="#how">Система</a>
+        <a href="#tools">Модули</a>
+        <a href="#start">Старт</a>
+      </div>
+      <div class="footer-copy">
+        <span>© 2026 NOOR · arabic language OS</span>
+        <span class="tech" style="font-size:10px;color:var(--gold)">GOLD × NEON · ARABIC NOW</span>
+      </div>
+    </div>
+  </footer>
+
+<script>
+  const progress = document.getElementById('progress');
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.width = (h > 0 ? (window.scrollY / h) * 100 : 0) + '%';
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+  const drawer = document.getElementById('drawer');
+  const openDrawer = () => {
+    drawer.classList.add('open');
+    drawer.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeDrawer = () => {
+    drawer.classList.remove('open');
+    drawer.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+  document.getElementById('burger').addEventListener('click', openDrawer);
+  document.getElementById('drawerClose').addEventListener('click', closeDrawer);
+  drawer.querySelectorAll('a').forEach((a) => a.addEventListener('click', closeDrawer));
+
+  const heroImg = document.querySelector('.hero-bg img');
+  if (heroImg && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    window.addEventListener('scroll', () => {
+      const y = Math.min(window.scrollY, 600);
+      heroImg.style.transform = `scale(1.05) translateY(${y * 0.12}px)`;
+    }, { passive: true });
+  }
+</script>
+</body>
+</html>

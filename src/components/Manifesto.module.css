@@ -1,0 +1,25 @@
+.section {
+  padding-block: clamp(72px, 10vw, 110px);
+}
+
+.text {
+  max-width: 18ch;
+  font-size: clamp(30px, 5vw, 48px);
+  font-weight: 650;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.fade {
+  color: var(--muted);
+}
+
+@media (min-width: 800px) {
+  .text {
+    max-width: 22ch;
+  }
+}

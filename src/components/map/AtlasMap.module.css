@@ -1,0 +1,126 @@
+.shell {
+  position: relative;
+  width: 100%;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.stage {
+  position: absolute;
+  inset: 0;
+}
+
+.withPanel {
+  /* canvas stays full; panel overlays */
+}
+
+.pathLayer {
+  position: absolute;
+  inset: 0;
+  /* leave room for side panel on desktop */
+  right: 0;
+}
+
+@media (min-width: 901px) {
+  .withPanel .pathLayer {
+    right: min(420px, 42vw);
+    transition: right 0.3s ease;
+  }
+}
+
+.reopen {
+  position: absolute;
+  right: 16px;
+  top: 80px;
+  z-index: 30;
+  padding: 12px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(14px);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.reopen:hover {
+  border-color: color-mix(in srgb, var(--accent) 40%, var(--line));
+}
+
+.legend {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  padding: 10px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(14px);
+  font-size: 11px;
+  color: var(--muted);
+  box-shadow: var(--shadow);
+}
+
+.legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend i {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.lZone {
+  border: 1px solid color-mix(in srgb, var(--accent) 50%, transparent);
+  background: color-mix(in srgb, var(--accent) 15%, transparent);
+  border-radius: 3px;
+}
+
+.lPin {
+  background: var(--chip);
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+}
+
+.lYou {
+  background: var(--accent-hot);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--accent-hot);
+}
+
+.lPath {
+  width: 16px !important;
+  height: 4px !important;
+  border-radius: 99px !important;
+  background: linear-gradient(90deg, #c4a8ff, #8ec5ff, #f0a0c8);
+}
+
+.legendPath {
+  max-width: calc(100% - 32px);
+}
+
+.legendHint {
+  color: var(--accent);
+  font-family: var(--font-mono), monospace;
+  font-size: 10px;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 640px) {
+  .legend {
+    left: 10px;
+    right: 10px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    justify-content: center;
+  }
+}

@@ -1,0 +1,210 @@
+.panel {
+  position: absolute;
+  top: 72px;
+  right: 14px;
+  bottom: 14px;
+  width: min(420px, calc(100% - 28px));
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  transform: translateX(12px);
+  opacity: 0.98;
+}
+
+.open {
+  animation: panelIn 0.35s ease both;
+}
+
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 0.98;
+    transform: translateX(0);
+  }
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--line);
+  flex-shrink: 0;
+}
+
+.topText {
+  min-width: 0;
+}
+
+.k {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.sub {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.sub strong {
+  color: var(--text);
+  font-weight: 650;
+}
+
+.topActions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.iconBtn {
+  padding: 8px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.iconBtn:hover {
+  color: var(--text);
+}
+
+.close {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.close:hover {
+  color: var(--text);
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+}
+
+.travelBanner {
+  margin: 12px 14px 0;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--accent-hot) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent-hot) 8%, var(--surface));
+  font-size: 12.5px;
+  color: var(--text-soft);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.travelDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-hot);
+  box-shadow: 0 0 10px var(--accent-hot);
+  animation: blink 1s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes blink {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+
+.travelPlaceholder {
+  padding: 8px 2px;
+}
+
+.travelPlaceholder h3 {
+  font-size: 24px;
+  margin: 8px 0;
+}
+
+.travelPlaceholder p {
+  font-size: 14px;
+  color: var(--muted);
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+.pinBanner {
+  margin: 12px 14px 0;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  display: grid;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.pinK {
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.pinBanner strong {
+  font-size: 14px;
+}
+
+.pinBanner span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.pinGo {
+  margin-top: 8px;
+  justify-self: start;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--accent);
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 14px 16px 20px;
+}
+
+.bodyInner {
+  min-height: 100%;
+}
+
+@media (max-width: 900px) {
+  .panel {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    width: auto;
+    height: min(58vh, 520px);
+    border-radius: 22px 22px 18px 18px;
+  }
+}

@@ -1,0 +1,586 @@
+.view {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  height: 100%;
+  min-height: 0;
+}
+
+.head {
+  flex-shrink: 0;
+}
+
+.kicker {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.title {
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1.12;
+}
+
+.lead {
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 40ch;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grid2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.card {
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface));
+  padding: 14px 14px 16px;
+}
+
+.cardK {
+  display: block;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.card strong {
+  display: block;
+  font-size: 14.5px;
+  font-weight: 650;
+}
+
+.card p {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.btn,
+.btnGhost {
+  margin-top: 12px;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.btn {
+  background: linear-gradient(135deg, var(--accent), var(--accent-deep));
+  color: #f7f4ff;
+  box-shadow: var(--glow);
+}
+
+.btnGhost {
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--text);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.stat {
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 40%, var(--surface));
+  padding: 12px;
+  text-align: center;
+}
+
+.stat b {
+  display: block;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.stat span {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* tree */
+.tree {
+  position: relative;
+  height: 220px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    radial-gradient(
+      80% 70% at 50% 30%,
+      color-mix(in srgb, var(--accent) 12%, transparent),
+      transparent 60%
+    ),
+    color-mix(in srgb, var(--bg) 40%, var(--surface));
+  overflow: hidden;
+}
+
+.treeLines {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.treeLines path {
+  fill: none;
+  stroke: color-mix(in srgb, var(--accent) 40%, transparent);
+  stroke-width: 1.2;
+}
+
+.treeNode {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px 6px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--chip);
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.treeDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+
+.treeDone .treeDot {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.treeCurrent {
+  border-color: color-mix(in srgb, var(--accent-hot) 50%, var(--line));
+  box-shadow: 0 0 20px color-mix(in srgb, var(--accent-hot) 20%, transparent);
+}
+
+.treeCurrent .treeDot {
+  background: var(--accent-hot);
+}
+
+/* productivity */
+.wheelList {
+  display: grid;
+  gap: 8px;
+}
+
+.wheelList li {
+  display: grid;
+  grid-template-columns: 72px 1fr 20px;
+  gap: 8px;
+  align-items: center;
+  font-size: 12.5px;
+}
+
+.bar {
+  height: 6px;
+  border-radius: 99px;
+  background: color-mix(in srgb, var(--line) 80%, transparent);
+  overflow: hidden;
+}
+
+.bar i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--accent), var(--accent-hot));
+}
+
+.wheelList b {
+  font-size: 11px;
+  color: var(--accent);
+  text-align: right;
+}
+
+.taskList {
+  display: grid;
+  gap: 8px;
+}
+
+.taskList li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.check {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  color: var(--accent);
+}
+
+.taskDone .check {
+  background: color-mix(in srgb, var(--accent) 20%, transparent);
+  border-color: transparent;
+}
+
+.taskList strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.taskList em {
+  display: block;
+  margin-top: 2px;
+  font-style: normal;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.taskDone strong {
+  text-decoration: line-through;
+  opacity: 0.65;
+}
+
+.spark {
+  display: flex;
+  align-items: flex-end;
+  gap: 5px;
+  height: 72px;
+  margin-top: 8px;
+}
+
+.spark i {
+  flex: 1;
+  border-radius: 4px 4px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-hot));
+  opacity: 0.9;
+  min-height: 8px;
+}
+
+.note {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.pomodoro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.timer {
+  font-size: 40px;
+  font-weight: 750;
+  letter-spacing: -0.04em;
+  color: var(--accent);
+  line-height: 1;
+  margin: 8px 0 4px;
+}
+
+.pomActions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  width: 100%;
+}
+
+.pomActions .btn,
+.pomActions .btnGhost {
+  flex: 1;
+  margin-top: 12px;
+}
+
+/* dual */
+.dualSwitch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.dualTab {
+  min-height: 42px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--muted);
+}
+
+.dualTabOn {
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface));
+  border-color: color-mix(in srgb, var(--accent) 35%, var(--line));
+  color: var(--text);
+}
+
+.dualGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.dualTech {
+  border-color: color-mix(in srgb, var(--accent) 25%, var(--line));
+}
+
+.dualCreate {
+  border-color: color-mix(in srgb, var(--accent-hot) 30%, var(--line));
+  background: color-mix(in srgb, var(--accent-hot) 6%, var(--surface));
+}
+
+.simpleList {
+  display: grid;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.simpleList li {
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg) 45%, transparent);
+  font-size: 13px;
+}
+
+/* dashboard board */
+.board {
+  position: relative;
+  min-height: 280px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px),
+    color-mix(in srgb, var(--bg) 50%, var(--surface));
+  background-size:
+    24px 24px,
+    24px 24px,
+    auto;
+  overflow: hidden;
+}
+
+.widget {
+  position: absolute;
+  border-radius: 14px;
+  border: 1px solid var(--glass-border);
+  background: var(--chip);
+  backdrop-filter: blur(10px);
+  padding: 12px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+  max-width: 46%;
+}
+
+.widget strong {
+  display: block;
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+.widget p {
+  margin-top: 4px;
+  font-size: 11.5px;
+  color: var(--muted);
+}
+
+.wA {
+  left: 6%;
+  top: 10%;
+}
+.wB {
+  right: 6%;
+  top: 16%;
+}
+.wC {
+  left: 18%;
+  bottom: 12%;
+  text-align: center;
+}
+.wD {
+  right: 12%;
+  bottom: 18%;
+}
+.wE {
+  left: 42%;
+  top: 42%;
+  text-align: center;
+}
+
+.miniSpark {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 28px;
+  margin-top: 8px;
+}
+
+.miniSpark i {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--accent), var(--accent-hot));
+}
+
+.miniSpark i:nth-child(1) {
+  height: 40%;
+}
+.miniSpark i:nth-child(2) {
+  height: 60%;
+}
+.miniSpark i:nth-child(3) {
+  height: 45%;
+}
+.miniSpark i:nth-child(4) {
+  height: 80%;
+}
+.miniSpark i:nth-child(5) {
+  height: 65%;
+}
+
+/* how-to strip */
+.howRow {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.howStep {
+  padding: 10px 10px 12px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: color-mix(in srgb, var(--bg) 35%, var(--surface));
+}
+
+.howStep span {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.howStep p {
+  font-size: 12px;
+  font-weight: 650;
+  line-height: 1.3;
+  color: var(--text-soft);
+}
+
+/* overview */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.overviewCard {
+  text-align: left;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid color-mix(in srgb, var(--t-accent) 30%, var(--line));
+  background:
+    radial-gradient(
+      120% 80% at 100% 0%,
+      color-mix(in srgb, var(--t-accent) 14%, transparent),
+      transparent 55%
+    ),
+    color-mix(in srgb, var(--bg) 30%, var(--surface));
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.overviewCard:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--t-accent) 55%, var(--line));
+}
+
+.overviewCard strong {
+  display: block;
+  font-size: 16px;
+  margin: 4px 0 2px;
+}
+
+.overviewCard span {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.overviewCard em {
+  display: block;
+  margin-top: 10px;
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--t-accent);
+}
+
+.liveList {
+  display: grid;
+  gap: 8px;
+}
+
+.liveList li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.liveList li:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.liveList span {
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+@media (max-width: 720px) {
+  .grid2,
+  .dualGrid,
+  .overviewGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .howRow {
+    grid-template-columns: 1fr;
+  }
+
+  .tree {
+    height: 200px;
+  }
+}
